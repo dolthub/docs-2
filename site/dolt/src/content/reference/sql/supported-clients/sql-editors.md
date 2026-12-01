@@ -9,6 +9,7 @@ Dolt comes with a built-in MySQL compatible server, making it easy to connect to
 | [Tableplus](https://tableplus.com/) | ✅ | Recommended (see below) |
 | [Datagrip](https://www.jetbrains.com/datagrip/) | ✅ | Potential information schema and backup compatibility issues.  |
 | [MySQL Workbench](https://www.mysql.com/products/workbench/) | ✅ | Potential information schema issues.  |
+| [SQLPro Studio](https://www.sqlprostudio.com/dolt-client-mac) | ✅ | Native macOS app. Tested with Dolt 2.7.8: browsing, queries, version control procedures and branch databases (`db/branch`). |
 
 If you experience any issues using the supported SQL editors above, please [file an issue on GitHub](https://github.com/dolthub/dolt/issues/new) so we can investigate and help. 
 
