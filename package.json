@@ -23,8 +23,8 @@
     "compile": "tsc --noEmit"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
-    "cypress": "^16.2.1",
+    "@types/node": "^26.6.11",
+    "cypress": "^16.4.0",
     "remark-heading-id": "^1.0.1",
     "typescript": "^5.0.0"
   },
