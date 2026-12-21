@@ -1,6 +1,5 @@
 ---
-// Tailwind's base/components/utilities layers. @astrojs/tailwind used to inject
-// these; it was dropped in the Astro 7 migration, so they're imported here.
+// Tailwind's base/components/utilities layers, imported once for every page.
 import "../styles/global.css";
 import { getGithubStarCount } from "../server/github-stars";
 // Components that use react-icons (CJS) must stay client:only
@@ -164,6 +163,10 @@ const markdownAlternate =
 </html>
 
 <style>
+  /* Tailwind v4 compiles each <style> block separately; @reference brings in
+     the theme for @apply without emitting any CSS. */
+  @reference "../styles/global.css";
+
   /* Page background — light grey like the blog */
   :global(html) {
     scroll-behavior: auto;
@@ -541,6 +544,10 @@ const markdownAlternate =
 </style>
 
 <style is:global>
+  /* Tailwind v4 compiles each <style> block separately; @reference brings in
+     the theme for @apply without emitting any CSS. */
+  @reference "../styles/global.css";
+
   /* Shared sidebar nav styles */
   .sidebar-section {
     @apply mb-4;
