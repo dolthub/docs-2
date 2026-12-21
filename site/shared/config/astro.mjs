@@ -3,6 +3,7 @@
 // directly (resolution walks up from shared/ to the hoisted root).
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
+import tailwindcss from "@tailwindcss/vite";
 import { unified } from "@astrojs/markdown-remark";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
@@ -28,6 +29,9 @@ export const shikiConfig = {
 // Per-site Vite config; siteDir is the absolute site path.
 export function buildViteConfig(siteDir) {
   return {
+    // Tailwind v4's Vite plugin. It replaces the PostCSS plugin Tailwind v3
+    // needed, and also compiles the @apply rules in .astro <style> blocks.
+    plugins: [tailwindcss()],
     server: {
       // shared/ and (under workspaces) the repo-root node_modules sit outside
       // each site's root, so allow both — else astro dev blocks @astrojs/react's
