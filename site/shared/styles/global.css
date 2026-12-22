@@ -1,8 +1,49 @@
-/* Tailwind's base, component, and utility layers.
+/* Tailwind entry point, imported once for every page by DocsLayout.
  *
- * @astrojs/tailwind used to inject these automatically (applyBaseStyles). That
- * integration was dropped in the Astro 7 migration, so the directives live here
- * and DocsLayout imports this file once for every page. */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+ * The theme comes from the shared JS config (see ../config/tailwind.mjs).
+ * Scoped <style> blocks that use @apply must `@reference` this file to see
+ * that theme, since Tailwind v4 compiles each <style> block on its own. */
+@import "tailwindcss";
+@config "../config/tailwind.mjs";
+
+/* v4's text-* utilities set a unitless line-height ratio, so a descendant with
+ * a different font-size (e.g. the 13px cells in .api-params tables) gets a
+ * different line height than in v3, which set fixed rem values. Pin the v3
+ * values (text-5xl and up already match). */
+@theme {
+  --text-xs--line-height: 1rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+}
+
+/* Keep the Tailwind v3 preflight defaults that v4 changed, so pages render
+ * the same as before the upgrade. */
+@layer base {
+  /* v4 defaults borders to currentcolor and ignores borderColor.DEFAULT in
+   * JS configs. #D7D8DF is the react-components stone-100 border. */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: #d7d8df;
+  }
+
+  /* v4 dropped the pointer cursor on buttons. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* v4 placeholders are 50% of the text color; v3 used gray-400. */
+  input::placeholder,
+  textarea::placeholder {
+    opacity: 1;
+    color: #9ca3af;
+  }
+}
