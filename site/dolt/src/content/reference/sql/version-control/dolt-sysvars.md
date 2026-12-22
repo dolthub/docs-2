@@ -178,7 +178,9 @@ When set, this system variable enables commit verification by running tests from
 - `"group1,group2,group3"` - Run tests from specific test groups (comma-separated)
 - `NULL` or empty - Disable commit verification (default)
 
-The `--skip-verification` flag can be used to bypass verification.
+Tests run against the working set, so verification requires a clean workspace: if there are unstaged changes, other than new tables matched by [`dolt_ignore`](/sql-reference/version-control/dolt-system-tables#dolt_ignore), the operation fails with an error instead of running the tests. Stage your changes, or commit with `-a` or `-A`, so that the tests run against exactly what is being committed. Running [`dolt_test_run()`](/sql-reference/version-control/dolt-sql-functions#dolt_test_run) directly does not require a clean workspace.
+
+The `--skip-verification` flag can be used to bypass verification, including the clean workspace check.
 
 ```sql
 -- Enable commit verification for all tests
@@ -192,7 +194,13 @@ SET @@PERSIST.dolt_commit_verification_groups = NULL;
 
 -- Example: commit will fail if tests fail
 INSERT INTO dolt_tests VALUES ('test_count', 'unit', 'SELECT COUNT(*) FROM users', 'expected_single_value', '==', '5');
-CALL dolt_commit('-m', 'Add user data'); -- Will run tests first
+CALL dolt_commit('-Am', 'Add user data'); -- Will run tests first
+
+-- Example: commit will fail because of unstaged changes
+INSERT INTO users VALUES (6, 'frank');
+CALL dolt_add('users');
+INSERT INTO users VALUES (7, 'grace');
+CALL dolt_commit('-m', 'Add frank'); -- Error: grace is not staged
 
 -- Example: bypass verification for this operation
 CALL dolt_commit('--skip-verification', '-m', 'Emergency fix');
