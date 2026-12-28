@@ -33,41 +33,41 @@ attempt to run as many queries as possible in a fixed 2 minute time
 window. The `Dolt` and `MySQL` columns show the median latency in 
 milliseconds (ms) of each query during that 2 minute time window.
 
-The Dolt version is `2.8.6`.
+The Dolt version is `2.9.1`.
 
 <!-- START___DOLT___LATENCY_RESULTS_TABLE -->
 |       Read Tests        | MySQL  |  Dolt  | Multiple |
 |:------------------------|:-------|:-------|:---------|
-| covering\_index\_scan   | 16.71  | 2.35   | 0.14     |
-| groupby\_scan           | 132.49 | 64.47  | 0.49     |
-| index\_join             | 3.43   | 2.0    | 0.58     |
+| covering\_index\_scan   | 17.01  | 2.52   | 0.15     |
+| groupby\_scan           | 132.49 | 69.29  | 0.52     |
+| index\_join             | 3.43   | 2.03   | 0.59     |
 | index\_join\_scan       | 4.1    | 1.34   | 0.33     |
 | index\_scan             | 344.08 | 179.94 | 0.52     |
-| oltp\_point\_select     | 0.19   | 0.27   | 1.42     |
-| oltp\_read\_only        | 3.62   | 5.37   | 1.48     |
-| select\_random\_points  | 0.35   | 0.57   | 1.63     |
+| oltp\_point\_select     | 0.19   | 0.26   | 1.37     |
+| oltp\_read\_only        | 3.68   | 5.37   | 1.46     |
+| select\_random\_points  | 0.36   | 0.57   | 1.58     |
 | select\_random\_ranges  | 0.39   | 0.65   | 1.67     |
-| table\_scan             | 344.08 | 183.21 | 0.53     |
+| table\_scan             | 344.08 | 179.94 | 0.52     |
 | types\_table\_scan      | 746.32 | 404.61 | 0.54     |
-| reads\_mean\_multiplier |        |        | 0.85     |
+| reads\_mean\_multiplier |        |        | 0.84     |
 
 |       Write Tests        | MySQL | Dolt | Multiple |
 |:-------------------------|:------|:-----|:---------|
-| oltp\_delete\_insert     | 7.7   | 4.03 | 0.52     |
-| oltp\_insert             | 4.03  | 2.03 | 0.5      |
-| oltp\_read\_write        | 8.74  | 9.56 | 1.09     |
-| oltp\_update\_index      | 4.33  | 2.18 | 0.5      |
-| oltp\_update\_non\_index | 4.1   | 1.96 | 0.48     |
-| oltp\_write\_only        | 5.09  | 4.1  | 0.81     |
-| types\_delete\_insert    | 7.98  | 4.57 | 0.57     |
-| writes\_mean\_multiplier |       |      | 0.64     |
+| oltp\_delete\_insert     | 7.7   | 4.1  | 0.53     |
+| oltp\_insert             | 4.03  | 2.14 | 0.53     |
+| oltp\_read\_write        | 8.9   | 9.73 | 1.09     |
+| oltp\_update\_index      | 4.33  | 2.3  | 0.53     |
+| oltp\_update\_non\_index | 4.1   | 2.0  | 0.49     |
+| oltp\_write\_only        | 5.18  | 4.25 | 0.82     |
+| types\_delete\_insert    | 8.28  | 4.65 | 0.56     |
+| writes\_mean\_multiplier |       |      | 0.65     |
 
-|    TPC-C TPS Tests    | MySQL | Dolt | Multiple |
-|:----------------------|:------|:-----|:---------|
-| tpcc-scale-factor-1   | 97.97 | 72.6 | 1.35     |
-| tpcc\_tps\_multiplier |       |      | 1.35     |
+|    TPC-C TPS Tests    | MySQL | Dolt  | Multiple |
+|:----------------------|:------|:------|:---------|
+| tpcc-scale-factor-1   | 97.67 | 71.01 | 1.38     |
+| tpcc\_tps\_multiplier |       |       | 1.38     |
 
-| Overall Mean Multiple | 0.95 |
+| Overall Mean Multiple | 0.96 |
 |:----------------------|:-----|
 <!-- END___DOLT___LATENCY_RESULTS_TABLE -->
 <br/>
