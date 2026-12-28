@@ -10,6 +10,7 @@ Dolt comes with a built-in MySQL compatible server, making it easy to connect to
 | [Datagrip](https://www.jetbrains.com/datagrip/) | ✅ | Potential information schema and backup compatibility issues.  |
 | [MySQL Workbench](https://www.mysql.com/products/workbench/) | ✅ | Potential information schema issues.  |
 | [SQLPro Studio](https://www.sqlprostudio.com/dolt-client-mac) | ✅ | Native macOS app. Tested with Dolt 2.7.8: browsing, queries, version control procedures and branch databases (`db/branch`). |
+| [Termalin](https://termal.in/database-client/) | ✅ | Free desktop app (Windows, macOS, Linux). Tested with Dolt 2.9.1: browsing, queries, version control procedures and branch databases (`db/branch`). `CREATE DATABASE` fails from its query editor; create databases with `dolt sql`. Table row counts are not shown. |
 
 If you experience any issues using the supported SQL editors above, please [file an issue on GitHub](https://github.com/dolthub/dolt/issues/new) so we can investigate and help. 
 
