@@ -52,6 +52,7 @@ Let us know what else you'd like to see tested by sending us [email](mailto:inte
 | [Looker Studio](https://lookerstudio.google.com/)                                          | [Blog](https://www.dolthub.com/blog/2023-02-13-dolt-looker/)                              |
 | [MediaWiki](https://www.mediawiki.org/wiki/MediaWiki)                                      | [Blog](https://www.dolthub.com/blog/2024-04-05-dolt-mediawiki-wikipedia/)                 |
 | [Metabase](https://github.com/metabase/metabase)                                           | [Blog](https://www.dolthub.com/blog/2024-01-24-dolt-metabase/)                            |
+| [MijaScope](https://github.com/XJOC/mijhar)                                                | [Test script](https://github.com/XJOC/mijhar/blob/e1f0c16210e6c96b16e1b153dcc8992c915057da/qa/dolt.mjs) |
 | [Python MySQL Replication](https://github.com/julien-duponchelle/python-mysql-replication) | [Blog](https://www.dolthub.com/blog/2024-08-08-python-mysql-replication-works-with-dolt/) |
 | [R Studio](https://posit.co/download/rstudio-desktop/)                                     | [Blog](https://www.dolthub.com/blog/2022-02-14-dolt-and-r/)                               |
 | [Retool](https://retool.com/)                                                              | [Blog](https://www.dolthub.com/blog/2023-01-03-superpower-retool-with-dolt/)              |
