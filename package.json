@@ -26,7 +26,7 @@
     "@types/node": "^26.6.11",
     "cypress": "^16.4.0",
     "remark-heading-id": "^1.0.1",
-    "typescript": "^5.0.0"
+    "typescript": "^7.1.2"
   },
   "overrides": {
     "qs": "^6.15.2",
